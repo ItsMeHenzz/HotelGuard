@@ -1,0 +1,149 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: hotelguard-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - hotelguard-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: hotelguard-api
+    restart: unless-stopped
+
+    expose:
+      - "8000"
+
+    environment:
+      DB_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      API_KEY: ${API_KEY}
+      API_KEY_NETWORK: ${API_KEY_NETWORK}
+      API_KEY_AI: ${API_KEY_AI}
+      API_KEY_CYBER: ${API_KEY_CYBER}
+      API_KEY_WEB: ${API_KEY_WEB}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - hotelguard-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: hotelguard-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "127.0.0.1:443:443"
+      - "192.168.174.141:443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./nginx/private:/etc/nginx/private:ro
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+    networks:
+      - hotelguard-network
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: hotelguard-node-exporter
+    restart: unless-stopped
+    pid: host
+    command:
+      - '--path.rootfs=/host'
+    volumes:
+      - /:/host:ro,rslave
+    networks:
+      - hotelguard-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: hotelguard-prometheus
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - hotelguard-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: hotelguard-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - hotelguard-network
+
+  ai-worker:
+    build:
+      context: ./ai
+      dockerfile: Dockerfile
+    container_name: hotelguard-ai-worker
+    restart: unless-stopped
+    environment:
+      AI_API_URL: "https://192.168.174.141"
+      API_KEY_AI: "${API_KEY_AI}"
+      AI_THRESHOLD: "0.82"
+      AI_CA_CERT: "/app/certs/hotelguard.crt"
+    volumes:
+      - ./nginx/ssl/hotelguard.crt:/app/certs/hotelguard.crt:ro
+    depends_on:
+      - backend
+      - nginx
+    networks:
+      - hotelguard-network
+
+  cyber-worker:
+    build: ./cybersecurity
+    container_name: hotelguard-cyber-worker
+    restart: unless-stopped
+    environment:
+      CYBER_API_URL: "https://192.168.174.141"
+      API_KEY_CYBER: "${API_KEY_CYBER}"
+      CYBER_CA_CERT: "/app/certs/hotelguard.crt"
+    volumes:
+      - ./nginx/ssl/hotelguard.crt:/app/certs/hotelguard.crt:ro
+    depends_on:
+      - backend
+      - nginx
+      - ai-worker
+    networks:
+      - hotelguard-network
+volumes:
+  postgres_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  hotelguard-network:
+    driver: bridge
+

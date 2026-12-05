@@ -1,0 +1,1 @@
+[{"id":1,"metric_id":2,"flow_id":1,"source_ip":"192.168.30.105","anomaly_score":0.98,"is_anomaly":true,"anomaly_type":"Abnormal Network Traffic","description":"High latency, packet loss and unusual connection count detected","timestamp":"2026-11-24T12:17:34.797748+00:00"}]

@@ -1,0 +1,1 @@
+[{"id":2,"device_id":1,"bandwidth_mbps":98.5,"latency_ms":350.0,"packet_loss_percent":25.0,"cpu_usage_percent":95.0,"memory_usage_percent":88.0,"timestamp":"2026-11-24T12:12:45.604303+00:00"},{"id":1,"device_id":1,"bandwidth_mbps":25.5,"latency_ms":15.0,"packet_loss_percent":0.2,"cpu_usage_percent":35.0,"memory_usage_percent":42.0,"timestamp":"2026-11-24T12:04:34.379174+00:00"}]

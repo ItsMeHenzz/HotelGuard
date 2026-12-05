@@ -1,0 +1,1 @@
+[{"id":1,"device_id":1,"source_ip":"192.168.30.105","destination_ip":"192.168.50.99","source_port":45678,"destination_port":443,"protocol":"TCP","bytes_transferred":95000000,"packet_count":50000,"connection_count":5000,"timestamp":"2026-11-24T12:16:11.241228+00:00"}]

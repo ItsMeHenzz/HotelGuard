@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*.ipynb
+*.bak
+.env
+test_*.py

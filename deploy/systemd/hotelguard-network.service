@@ -1,0 +1,16 @@
+[Unit]
+Description=HotelGuard Network Simulator
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/hotelGuard-AI
+ExecStartPre=/bin/sleep 30
+ExecStart=/bin/bash /hotelGuard-AI/start-live.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

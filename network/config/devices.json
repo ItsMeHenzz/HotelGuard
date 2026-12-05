@@ -1,0 +1,13 @@
+[
+  {"device_name":"ROUTER-CORE-01","ip_address":"192.168.1.1","device_type":"Router","vlan_id":99},
+  {"device_name":"SW-CORE-01","ip_address":"192.168.1.2","device_type":"Switch","vlan_id":99},
+  {"device_name":"SW-CCTV-01","ip_address":"192.168.20.1","device_type":"Switch","vlan_id":20},
+  {"device_name":"GW-CLOUD-01","ip_address":"10.0.0.1","device_type":"Router","vlan_id":null},
+  {"device_name":"EDGE-COLLECTOR-01","ip_address":"192.168.1.10","device_type":"Server","vlan_id":99},
+  {"device_name":"CLOUD-SERVER","ip_address":"203.0.113.10","device_type":"Server","vlan_id":null},
+  {"device_name":"PC-NOC","ip_address":"192.168.1.50","device_type":"PC","vlan_id":99},
+  {"device_name":"PC-STAFF-01","ip_address":"192.168.30.10","device_type":"PC","vlan_id":30},
+  {"device_name":"AP-LOBBY-01","ip_address":"192.168.10.4","device_type":"Access Point","vlan_id":10},
+  {"device_name":"LAPTOP-GUEST-01","ip_address":"192.168.10.20","device_type":"Laptop","vlan_id":10},
+  {"device_name":"CAM-01","ip_address":"192.168.20.10","device_type":"CCTV","vlan_id":20}
+]
